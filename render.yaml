@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: vistula-catalog-72924
+    runtime: node
+    plan: free
+    buildCommand: node --test
+    startCommand: node server.js
+    healthCheckPath: /
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: NODE_ENV
+        value: production
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SECRET_KEY
+        sync: false
+      - key: EDITOR_PASSWORD
+        sync: false
+      - key: PARTNER_API_URL
+        value: https://vistula-catalog-73597.onrender.com/api/products
